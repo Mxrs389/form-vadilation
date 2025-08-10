@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>คำร้องขอโอน/ย้ายสาขาวิชา</title>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <form id="transferForm" class="bg-white p-6 rounded shadow-md w-full max-w-lg space-y-4">
+    <h2 class="text-2xl font-bold mb-4">คำร้องขอโอน/ย้ายสาขาวิชา (มจท16)</h2>
+
+    <div>
+      <label for="studentId" class="block font-semibold mb-1">รหัสนักศึกษา:</label>
+      <input type="text" id="studentId" name="studentId" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500" minlength="8" maxlength="10" required placeholder="67xxxxxxxx">
+      <span id="studentIdError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <div>
+      <label for="fullname" class="block font-semibold mb-1">ชื่อ-นามสกุล:</label>
+      <input type="text" id="fullname" name="fullname" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500" required placeholder="กรุณากรอกชื่อ-นามสกุล">
+      <span id="fullnameError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <div>
+      <label for="currentFaculty" class="block font-semibold mb-1">คณะปัจจุบัน:</label>
+      <select id="currentFaculty" name="currentFaculty" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500" required>
+        <option value="">- กรุณาเลือก -</option>
+        <option value="คณะวิศวกรรมและอุตสาหกรรมเกษตร ร์">คณะวิศวกรรมและอุตสาหกรรมเกษตร</option>
+        <option value="เทคโนโลยีสารสนเทศ">คณะเทคโนโลยีสารสนเทศ</option>
+        <option value="บริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+        <option value="วิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+         <option value="คณะผลิตกรรมการเกษตร">คณะผลิตกรรมการเกษตร</option>
+          <option value="คณะศิลปศาสตร์">คณะศิลปศาสตร์</option>
+           <option value="คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ">คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ</option>
+            <option value="คณะพัฒนาการท่องเที่ยว">คณะพัฒนาการท่องเที่ยว</option>
+             <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+             <option value="คณะสัตวศาสตร์และเทคโนโลยี">คณะสัตวศาสตร์และเทคโนโลยี</option>
+             <option value="วิทยาลัยบริหารศาสตร์ ">วิทยาลัยบริหารศาสตร์</option>
+             <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+             <option value="คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม">คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม</option>
+      </select>
+      <span id="currentFacultyError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <div>
+      <label for="currentMajor" class="block font-semibold mb-1">สาขาวิชา (ปัจจุบัน):</label>
+      <input type="text" id="currentMajor" name="currentMajor" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500" required>
+      <span id="currentMajorError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <div>
+      <label for="targetFaculty" class="block font-semibold mb-1">คณะที่ต้องการย้ายเข้า:</label>
+      <select id="targetFaculty" name="targetFaculty" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500" required>
+        <option value="">- กรุณาเลือก -</option>
+        <option value="คณะวิศวกรรมและอุตสาหกรรมเกษตร ร์">คณะวิศวกรรมและอุตสาหกรรมเกษตร</option>
+        <option value="เทคโนโลยีสารสนเทศ">คณะเทคโนโลยีสารสนเทศ</option>
+        <option value="บริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+        <option value="วิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+         <option value="คณะผลิตกรรมการเกษตร">คณะผลิตกรรมการเกษตร</option>
+          <option value="คณะศิลปศาสตร์">คณะศิลปศาสตร์</option>
+           <option value="คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ">คณะเทคโนโลยีการประมง และทรัพยากรทางน้ำ</option>
+            <option value="คณะพัฒนาการท่องเที่ยว">คณะพัฒนาการท่องเที่ยว</option>
+             <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+             <option value="คณะสัตวศาสตร์และเทคโนโลยี">คณะสัตวศาสตร์และเทคโนโลยี</option>
+             <option value="วิทยาลัยบริหารศาสตร์ ">วิทยาลัยบริหารศาสตร์</option>
+             <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+             <option value="คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม">คณะสถาปัตยกรรมศาสตร์ และการออกแบบสิ่งแวดล้อม</option>
+      </select>
+      <span id="targetFacultyError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <div>
+      <label for="targetMajor" class="block font-semibold mb-1">สาขาวิชา (ต้องการย้ายเข้า):</label>
+      <input type="text" id="targetMajor" name="targetMajor" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500" required>
+      <span id="targetMajorError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <div>
+      <label for="reason" class="block font-semibold mb-1">เหตุผลการย้าย:</label>
+      <textarea id="reason" name="reason" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500"nrows="4" minlength="20" required placeholder="ระบุเหตุผล"></textarea>
+      <span id="reasonError" class="text-red-600 text-sm"></span>
+    </div>
+
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">ส่งคำร้อง</button>
+  </form>
+
+  <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-lg p-6 w-80 text-center">
+      <h2 class="text-xl font-bold mb-4">ส่งคำร้องสำเร็จ</h2>
+      <p id="modalMessage" class="mb-6"></p>
+      <button id="closeModal" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">ปิด</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('transferForm');
+    const fields = ['studentId','fullname','currentFaculty','currentMajor','targetFaculty','targetMajor','reason'];
+    const errors = {};
+    fields.forEach(id => errors[id] = document.getElementById(id + 'Error'));
+    const modal = document.getElementById('successModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const closeModal = document.getElementById('closeModal');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      fields.forEach(id => errors[id].textContent = '');
+
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          errors[id].textContent = 'จำเป็นต้องกรอกข้อมูล';
+          valid = false;
+        }
+      });
+
+      const sid = document.getElementById('studentId').value.trim();
+      if (sid && (sid.length < 8 || sid.length > 10 || !/^\d+$/.test(sid))) {
+        errors.studentId.textContent = 'รหัสนักศึกษาต้องเป็นตัวเลข 8–10 หลัก';
+        valid = false;
+      }
+
+      const reason = document.getElementById('reason').value.trim();
+      if (reason.length < 20) {
+        errors.reason.textContent = 'ระบุเหตุผล';
+        valid = false;
+      }
+
+      const cf = document.getElementById('currentFaculty').value;
+      const tf = document.getElementById('targetFaculty').value;
+      if (cf && tf && cf === tf) {
+        errors.targetFaculty.textContent = 'คณะที่ต้องการย้ายต้องไม่เหมือนคณะปัจจุบัน';
+        valid = false;
+      }
+
+      if (valid) {
+        modalMessage.textContent = `คำร้องของคุณถูกส่งแล้ว\nรหัส: ${sid}, จาก ${cf} → ${tf}`;
+        modal.classList.remove('hidden');
+      }
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+  </script>
+</body>
+</html>
